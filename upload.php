@@ -1,5 +1,5 @@
 <?php
-$config=require __DIR__.'/config.php';$settingsFile=__DIR__.'/data/settings.json';if(is_file($settingsFile)){$saved=json_decode(file_get_contents($settingsFile),true);if(is_array($saved))$config=array_replace_recursive($config,$saved);}
+$config=require __DIR__.'/config.php';require_once __DIR__.'/database.php';try{$config['upload']['max_bytes']=(int)setting_get('upload_max_bytes',(string)$config['upload']['max_bytes']);$config['upload']['max_files']=(int)setting_get('upload_max_files',(string)$config['upload']['max_files']);$config['bale']['token']=decrypt_secret(setting_get('bale_token',''));$config['bale']['chat_id']=setting_get('bale_chat_id','');}catch(Throwable $e){http_response_code(503);header('Content-Type: application/json; charset=utf-8');echo json_encode(['ok'=>false,'message'=>'سامانه هنوز نصب نشده است.']);exit;}
 header('Content-Type: application/json; charset=utf-8');
 function reply($status,$data){http_response_code($status);echo json_encode($data,JSON_UNESCAPED_UNICODE);exit;}
 if($_SERVER['REQUEST_METHOD']!=='POST') reply(405,['ok'=>false,'message'=>'درخواست معتبر نیست.']);
@@ -26,5 +26,5 @@ if($token!==''&&$chat!==''){
  }
 }
 // Keep uploads private: deny direct web access in uploads/. Owner can review files on server.
-$meta=['guest'=>$guest,'count'=>$count,'files'=>array_column($saved,'name'),'time'=>date(DATE_ATOM),'bale_sent'=>$delivery,'status'=>'pending'];file_put_contents($dir.'/submissions.jsonl',json_encode($meta,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)."\n",FILE_APPEND|LOCK_EX);
+$q=app_db()->prepare('INSERT INTO submissions(guest,guest_count,files,created_at,status,bale_sent) VALUES(?,?,?,?,?,?)');$q->execute([$guest,$count,json_encode(array_column($saved,'name')) ,date(DATE_ATOM),'pending',json_encode($delivery)]);
 reply(200,['ok'=>true,'message'=>'خاطره‌هات با موفقیت رسید! بعد از بررسی، برای دریافت هدیه باهات هماهنگ می‌کنیم.']);

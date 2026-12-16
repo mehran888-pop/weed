@@ -2,9 +2,9 @@
 session_start();
 // A lightweight, self-hostable wedding album. Configure details in config.php.
 $config = require __DIR__ . '/config.php';
-$stored = __DIR__ . '/data/settings.json';
-if (is_file($stored)) { $saved = json_decode(file_get_contents($stored), true); if (is_array($saved)) $config = array_replace_recursive($config, $saved); }
-$invite = $config['invitation'];
+try { require_once __DIR__ . '/database.php'; $invite=[]; foreach($config['invitation'] as $k=>$v) $invite[$k]=setting_get('invitation_'.$k,$v); $config['upload']['max_bytes']=(int)setting_get('upload_max_bytes',(string)$config['upload']['max_bytes']); $config['upload']['max_files']=(int)setting_get('upload_max_files',(string)$config['upload']['max_files']); }
+catch(Throwable $e) { $invite=$config['invitation']; }
+
 ?><!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3ee"><title><?= htmlspecialchars($invite['title']) ?> | آلبوم خاطرات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>

@@ -1,5 +1,5 @@
 <?php
-// Update this file before publishing. Keep Bale credentials private.
+// Defaults for the installer-managed application. Secrets are stored encrypted in the private SQLite database.
 return [
  'invitation'=>[
   'title'=>'روزِ عشق', 'names'=>'نام عروس و داماد',
