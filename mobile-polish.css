@@ -1,34 +1,50 @@
-/* Final mobile layout polish for invitation and guest profile */
+/* Mobile-first art direction: compact invitation hero, clear OTP card, calm profile surfaces. */
 @media(max-width:760px){
- body{overscroll-behavior-y:contain}
- .shell{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
- .mobile-photo{height:40svh;min-height:255px;max-height:345px;border-radius:0 0 30px 0}
- .mobile-photo:after{inset:45% 0 0;background:linear-gradient(transparent 10%,#1d18138a)}
- .image-label{right:21px;bottom:24px}.image-label b{font-size:18px}
- .right{position:relative;margin-top:-18px;padding:20px 20px 0;z-index:2}
- .mark{display:none}.eyebrow{margin-top:3px;letter-spacing:1.2px}
- .names{font-size:clamp(36px,10vw,43px);line-height:1.27;letter-spacing:-1.5px}
- .names em{font-size:32px}.description{max-width:40ch}
- .event{font-size:10px;gap:10px}
- .loginbox{margin-top:18px;padding:20px 17px;border-radius:16px;background:#fff;box-shadow:0 12px 36px #3526190e}
- .loginbox h2{font-size:16px}.loginbox .helper{font-size:11px}
- .phone-row{display:grid;grid-template-columns:1fr;gap:9px}.phone-row .button{width:100%}
- .field{border-radius:10px}.button{border-radius:10px;font-size:12px;font-weight:600}
- .trust{line-height:1.8}.bottom{margin-top:15px}
- .appbar{height:59px;padding:9px 16px;background:#fffdf9f5;border-bottom-color:#eee9e1}
- .brand{font-size:13px}.brand b{font-size:20px}
- .iconbtn{width:auto;height:auto;padding:8px 12px;border-radius:11px;font-size:11px;background:#f1ece5}
- .wrap{padding:14px 15px 25px;max-width:560px}
- .welcome{border-radius:20px;padding:21px 19px;min-height:150px;background:linear-gradient(145deg,#eee4d8,#f8f3eb 63%,#e9e0d6);box-shadow:0 10px 28px #54432b0a}
- .welcome h1{font-size:23px;line-height:1.45}.welcome p{font-size:11px;max-width:32ch}
- .profileline{margin:16px 2px 20px}.avatar{border-radius:15px;box-shadow:inset 0 0 0 1px #fff8}
- .sect{margin:22px 2px 10px}.sect h2{font-size:14px}.sect span{font-size:9px}
- .upload{padding:14px;border-radius:17px;box-shadow:0 8px 25px #54432b0b}
- .drop{min-height:124px;border-radius:14px;background:#faf8f5}.drop b{font-size:11px}
- .caption{border-radius:10px;padding:12px}.primary{border-radius:11px;font-weight:600;min-height:45px}
- .gallery{gap:9px}.tile{padding:6px;border-radius:13px}.tile img,.tile video{height:clamp(125px,39vw,165px);border-radius:9px}.tile p{font-size:9px;line-height:1.7}
- .navbottom{justify-content:space-around;gap:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fffdf9f5}
- .navbottom a{min-width:58px;font-size:9px}.navbottom i{font-size:19px}
- .modalwrap{min-height:100svh;padding:18px}.card{padding:23px 20px;border-radius:18px;box-shadow:0 14px 45px #54432b10}
+ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+ body{min-height:100dvh;background:#f6f3ee;overscroll-behavior-y:contain}
+ .shell{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:none;width:100%;min-height:100dvh;margin:0;padding:0 0 calc(22px + env(safe-area-inset-bottom))}
+ .visual{display:none!important}
+ .mobile-photo{display:block!important;position:relative;width:100%;height:31dvh;min-height:235px;max-height:300px;border-radius:0 0 28px 28px;overflow:hidden;background:#d4c7b8;box-shadow:0 14px 32px #31291e18}
+ .mobile-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(.88)}
+ .mobile-photo:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,#251f1a77)}
+ .mobile-photo .image-label{right:20px;bottom:18px;z-index:1}.mobile-photo .image-label small{font-size:9px;letter-spacing:1.5px}.mobile-photo .image-label b{font:italic 17px Georgia,serif}
+ .right{display:block;position:relative;z-index:2;width:100%;max-width:480px;margin:-18px auto 0;padding:22px 20px 0}
+ .mark{display:none!important}.eyebrow{text-align:center;font-size:9px;letter-spacing:1.5px;margin:0 0 8px;color:#927658}
+ .names{text-align:center;font-size:clamp(34px,9.5vw,42px);line-height:1.28;letter-spacing:-1.5px;margin:0 0 8px;font-weight:500}
+ .names em{font-size:32px;letter-spacing:-.7px;color:#a27b5b}
+ .description{text-align:center;font-size:11px;line-height:1.9;margin:0 auto 14px;max-width:37ch;color:#756d64}
+ .event{justify-content:center;flex-wrap:wrap;gap:9px;padding:10px 0;font-size:10px;color:#72685e}
+ .loginbox{margin:16px 0 0;padding:20px 17px 16px;background:#fff;border:1px solid #eee8df;border-radius:19px;box-shadow:0 10px 34px #4534210d}
+ .loginbox h2{font-size:16px;margin:0 0 5px;font-weight:600}.loginbox .helper{font-size:10px;line-height:1.85;margin:0 0 15px;color:#827a70}
+ .field-label{font-size:10px;margin-bottom:7px}.phone-row{display:flex!important;flex-direction:column!important;gap:9px!important}
+ .phone-row .field{height:49px;width:100%;border-radius:11px;background:#faf9f7;padding:0 14px;font-size:14px;direction:ltr;text-align:left}
+ .phone-row .button,.button.wide{height:49px;width:100%;border-radius:11px;font-size:12px;font-weight:600;background:#352f29;box-shadow:0 5px 13px #352f2915}
+ .trust{text-align:center;font-size:9px;line-height:1.8;margin-top:11px;color:#999084}
+ .message{min-height:20px;font-size:10px;margin:7px 0 0}.bottom{margin:13px 0 0;text-align:center;font-size:9px;color:#a49a8e}
+ .appbar{position:sticky;top:0;z-index:5;display:flex;height:58px;align-items:center;padding:0 16px;background:#fffdfaf2;border:0;border-bottom:1px solid #eee9e1;backdrop-filter:blur(16px)}
+ .brand{font-size:13px;font-weight:600}.brand b{font-size:21px;color:#a27b5b}.iconbtn{height:34px;min-width:52px;border:0;border-radius:10px;background:#f1ede7;color:#6c5b49;font:11px Vazirmatn}
+ .wrap{width:100%;max-width:540px;margin:0 auto;padding:14px 15px 28px}
+ .welcome{min-height:0;padding:20px 18px;border:1px solid #e8dfd4;border-radius:19px;background:linear-gradient(145deg,#eee4d8 0%,#faf6ef 70%,#e8dfd5 100%);box-shadow:0 8px 24px #44321d0b}
+ .welcome:after{font-size:82px;left:8px;top:-8px;opacity:.5}.eyebrow{letter-spacing:1px}
+ .welcome h1{font-size:22px;line-height:1.45;margin:7px 0 4px}.welcome p{max-width:34ch;font-size:10px;line-height:1.9;color:#766e65}
+ .profileline{display:flex;align-items:center;margin:15px 3px 21px;gap:11px}.avatar{width:43px;height:43px;border-radius:14px;background:#dfd1c0;color:#765b40;font-size:18px}
+ .profileline b{font-size:12px}.profileline small{font-size:9px;line-height:1.6}
+ .sect{margin:21px 3px 9px;scroll-margin-top:74px}.sect h2{font-size:13px;font-weight:600}.sect span{font-size:9px;color:#95897b}
+ .upload{padding:13px;border-radius:17px;background:#fff;border:1px solid #eee9e2;box-shadow:0 7px 22px #44321d09}
+ .drop{min-height:119px;border:1px dashed #cfc2b2;border-radius:13px;background:#faf8f5;gap:5px}
+ .upload-icon{width:34px;height:34px;border-radius:12px;background:#eee5da;display:grid;place-items:center;font-size:20px}
+ .drop b{font-size:10px;font-weight:600}.drop small{font-size:9px}
+ .caption{height:43px;border-radius:10px;margin:10px 0;font-size:11px;background:#faf9f7}
+ .primary{height:46px;border-radius:11px;font-size:11px;font-weight:600}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .tile{padding:6px;border-radius:13px;background:#fff;border:1px solid #eee9e3;box-shadow:0 3px 10px #40311e08}
+ .tile img,.tile video{height:clamp(130px,42vw,174px);border-radius:9px;object-fit:cover}
+ .tile p{margin:7px 3px 3px;font-size:9px;line-height:1.7}
+ .empty{padding:22px 14px;border-radius:14px;background:#fbfaf7;font-size:10px;line-height:1.9}
+ .navbottom{position:fixed;z-index:8;bottom:0;right:0;left:0;display:flex;justify-content:space-around;gap:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fffdfaf2;border:0;border-top:1px solid #ece7df;backdrop-filter:blur(18px)}
+ .navbottom a{min-width:62px;color:#8a8176;font-size:9px;line-height:1.4}.navbottom i{font-size:18px;margin-bottom:1px;color:#8e775e}
+ .modalwrap{min-height:100dvh;padding:17px}.card{width:100%;max-width:420px;border:1px solid #eee8df;border-radius:20px;padding:23px 19px;box-shadow:0 14px 42px #41301c10}
+ .card h1{font-size:21px}.card p{font-size:11px;line-height:1.9}.field{height:48px;border-radius:10px;font-size:13px}
+ .row{flex-direction:column}.subbtn{min-height:44px;border-radius:10px}
 }
-@media(max-width:380px){.right{padding-right:16px;padding-left:16px}.names{font-size:35px}.names em{font-size:29px}.loginbox{padding:17px 14px}.wrap{padding-right:12px;padding-left:12px}.gallery{gap:7px}}
+@media(max-width:380px){.right{padding-right:15px;padding-left:15px}.names{font-size:34px}.names em{font-size:29px}.loginbox{padding:18px 14px}.wrap{padding-right:12px;padding-left:12px}.gallery{gap:7px}.tile img,.tile video{height:128px}}
