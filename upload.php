@@ -26,5 +26,5 @@ if($token!==''&&$chat!==''){
  }
 }
 // Keep uploads private: deny direct web access in uploads/. Owner can review files on server.
-$q=app_db()->prepare('INSERT INTO submissions(created_at,status,payload_enc) VALUES(NOW(),?,?)');$payload=json_encode(['guest'=>$guest,'count'=>$count,'files'=>array_column($saved,'name'),'bale_sent'=>$delivery],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);$q->execute(['pending',encrypt_secret($payload)]);
+$q=app_db()->prepare('INSERT INTO submissions(payload_enc) VALUES(?)');$payload=json_encode(['guest'=>$guest,'count'=>$count,'files'=>array_column($saved,'name'),'bale_sent'=>$delivery,'status'=>'pending','time'=>date(DATE_ATOM)],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);$q->execute([encrypt_secret($payload)]);
 reply(200,['ok'=>true,'message'=>'خاطره‌هات با موفقیت رسید! بعد از بررسی، برای دریافت هدیه باهات هماهنگ می‌کنیم.']);
