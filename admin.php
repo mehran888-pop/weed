@@ -1,6 +1,6 @@
 <?php
 header('X-Content-Type-Options: nosniff');header('X-Frame-Options: DENY');header('Referrer-Policy: no-referrer');session_set_cookie_params(['httponly'=>true,'secure'=>!empty($_SERVER['HTTPS']),'samesite'=>'Strict','path'=>'/']);session_start();require_once __DIR__.'/database.php';
-$config=require __DIR__.'/config.php';try{$db=app_db();}catch(Throwable $e){http_response_code(503);exit('سیستم نصب نشده است. ابتدا install.php را اجرا کنید.');}
+$config=require __DIR__.'/config.php';try{$db=app_db();}catch(Throwable $e){error_log('Wedding album admin database error: '.$e->getMessage());http_response_code(503);if(!is_file(__DIR__.'/storage/mysql.php'))exit('سیستم هنوز نصب نشده است. ابتدا install.php را اجرا کنید.');exit('تنظیمات نصب وجود دارد اما اتصال MySQL برقرار نشد. اطلاعات دسترسی دیتابیس و فعال‌بودن PDO_MYSQL را بررسی کنید.');}
 foreach($config['invitation'] as $k=>$v)$config['invitation'][$k]=setting_get('invitation_'.$k,$v);$config['upload']['max_bytes']=(int)setting_get('upload_max_bytes',(string)$config['upload']['max_bytes']);$config['upload']['max_files']=(int)setting_get('upload_max_files',(string)$config['upload']['max_files']);$config['bale']['token']=decrypt_secret(setting_get('bale_token',''));$config['bale']['chat_id']=setting_get('bale_chat_id','');
 if(empty($_SESSION['csrf']))$_SESSION['csrf']=bin2hex(random_bytes(32));
 function h($s){return htmlspecialchars((string)$s,ENT_QUOTES,'UTF-8');}
