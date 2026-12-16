@@ -1,0 +1,6 @@
+/uploads/*
+!/uploads/.htaccess
+!/uploads/index.html
+/data/*
+!/data/.htaccess
+!/data/index.html
