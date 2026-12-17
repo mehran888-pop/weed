@@ -48,3 +48,25 @@
  .row{flex-direction:column}.subbtn{min-height:44px;border-radius:10px}
 }
 @media(max-width:380px){.right{padding-right:15px;padding-left:15px}.names{font-size:34px}.names em{font-size:29px}.loginbox{padding:18px 14px}.wrap{padding-right:12px;padding-left:12px}.gallery{gap:7px}.tile img,.tile video{height:128px}}
+.sms-provider{margin-top:18px;padding:17px;background:#faf8f5;border:1px solid #eee7dd;border-radius:14px}.sms-provider h2{margin:0 0 5px!important;font-size:14px!important}.sms-provider .hint{margin:0 0 12px}.sms-provider input{margin-bottom:12px}
+/* v5 art direction: editorial invitation + native-feeling account area */
+@media(max-width:760px){
+ .mobile-photo{height:38svh;height:38dvh;min-height:250px;max-height:325px;border-radius:0 0 30px 30px;box-shadow:0 15px 36px #30231620}
+ .mobile-photo img{object-position:50% 39%;transform:scale(1.015)}
+ .right{margin-top:-28px;padding-top:22px}
+ .eyebrow{display:table;margin-right:auto;margin-left:auto;padding:5px 11px;border:1px solid #e6dbce;border-radius:30px;background:#f8f5ef;color:#947353}
+ .names{margin-top:10px;font-weight:600;color:#342f2a}
+ .description{max-width:34ch;margin-bottom:15px}
+ .event{width:max-content;max-width:100%;margin:auto;border:1px solid #e8e0d6;border-radius:30px;background:#fbf9f5;padding:9px 14px}
+ .loginbox{margin-top:20px;padding:21px 18px 17px;border-radius:20px}
+ .loginbox h2{font-size:16px;letter-spacing:-.2px}
+ .phone-row .field{background:#f8f7f4;border-color:#e8e2d9}
+ .phone-row .button{background:linear-gradient(135deg,#40382f,#29251f);box-shadow:0 8px 18px #30271d20}
+ .trust{display:flex;align-items:center;justify-content:center;gap:5px}
+ .welcome{position:relative;overflow:hidden}
+ .welcome:before{content:"";position:absolute;left:-22px;bottom:-34px;width:110px;height:110px;border:1px solid #cbb79d66;border-radius:50%;box-shadow:0 0 0 12px #cbb79d12,0 0 0 25px #cbb79d0a}
+ .welcome h1,.welcome p,.welcome .eyebrow{position:relative;z-index:1}
+ .upload{background:linear-gradient(180deg,#fff,#fdfbf8);border-radius:18px}
+ .drop{background:radial-gradient(ellipse at center,#f1ebe2,#fbfaf8 72%);min-height:126px}
+ .tile{transition:transform .18s ease,box-shadow .18s ease}.tile:active{transform:scale(.985)}
+}
