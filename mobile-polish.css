@@ -70,3 +70,10 @@
  .drop{background:radial-gradient(ellipse at center,#f1ebe2,#fbfaf8 72%);min-height:126px}
  .tile{transition:transform .18s ease,box-shadow .18s ease}.tile:active{transform:scale(.985)}
 }
+@media(max-width:760px){
+ body:not(.logged-in):not(.auth-open) .right>.loginbox{display:none}
+ .reveal-login{display:flex;width:100%;min-height:50px;align-items:center;justify-content:space-between;margin:17px 0 0;padding:0 17px;border:0;border-radius:13px;background:linear-gradient(135deg,#39332c,#27231f);color:#fff;font:600 12px Vazirmatn;box-shadow:0 8px 20px #342b211f}
+ .reveal-login span{font-size:17px;color:#d2b18e}
+ body.auth-open .reveal-login{display:none}
+}
+@media(min-width:761px){.reveal-login{display:none}}
